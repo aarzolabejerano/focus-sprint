@@ -242,9 +242,9 @@
 
 <!-- Mode selector -->
 <div class="modes">
-  <button class="mode-btn active" data-mode="work"  data-mins="25" data-label="Foco">Foco (25')</button>
-  <button class="mode-btn"        data-mode="short" data-mins="5"  data-label="Pausa">Pausa (5')</button>
-  <button class="mode-btn"        data-mode="long"  data-mins="15" data-label="Descanso">Descanso (15')</button>
+  <button type="button" class="mode-btn active" data-mode="work"  data-mins="25" data-label="Foco">Foco (25')</button>
+  <button type="button" class="mode-btn"        data-mode="short" data-mins="5"  data-label="Pausa">Pausa (5')</button>
+  <button type="button" class="mode-btn"        data-mode="long"  data-mins="15" data-label="Descanso">Descanso (15')</button>
 </div>
 
 <!-- Timer card -->
@@ -258,8 +258,8 @@
   </div>
 
   <div class="controls">
-    <button class="btn btn-primary" id="startBtn" onclick="toggleTimer()">Iniciar</button>
-    <button class="btn btn-ghost"   onclick="resetTimer()">Reset</button>
+    <button type="button" class="btn btn-primary" id="startBtn" onclick="toggleTimer()">Iniciar</button>
+    <button type="button" class="btn btn-ghost"   onclick="resetTimer()">Reset</button>
   </div>
 
   <div class="session-info">
@@ -280,7 +280,7 @@
   <div class="task-input-row">
     <input class="task-input" id="taskInput" placeholder="¿En qué vas a trabajar?" maxlength="80"
            onkeydown="if(event.key==='Enter') addTask()">
-    <button class="btn-add" onclick="addTask()">+</button>
+    <button type="button" class="btn-add" onclick="addTask()">+</button>
   </div>
   <div class="task-list" id="taskList"></div>
 </div>
@@ -440,7 +440,7 @@ function renderTasks() {
     item.innerHTML = `
       <div class="task-check ${t.done ? 'checked' : ''}" onclick="toggleTask(${t.id})"></div>
       <span class="task-text ${t.done ? 'done' : ''}">${escHtml(t.text)}</span>
-      <button class="task-del" onclick="deleteTask(${t.id})" title="Eliminar">×</button>`;
+      <button type="button" class="task-del" onclick="deleteTask(${t.id})" title="Eliminar">×</button>`;
     list.appendChild(item);
   });
 }
